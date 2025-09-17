@@ -1,0 +1,48 @@
+1. 树莓设置让屏幕常亮不息屏
+（1）sudo nano /etc/lightdm/lightdm.conf
+
+（2）找到[SeatDefaults]（实际是[Seat:*]）段下的’xserver-command’,取消注释,修改为如下:
+#xserver-command=X 将这一行修改为
+xserver-command=X -s 0 -dpms
+
+其中
+-s # –设置屏幕保护不启用
+dpms 关闭电源节能管理
+
+重启
+sudo reboot
+
+2. python程序设置随机启动
+
+方法一 (这个方法，试了不行)
+sudo nano /etc/rc.local
+
+python 要执行的脚本；注意如果有文件要执行的话，需要cd到对应目录下。
+在exit 0前添加
+cd /home/pi/Desktop/Rpi_TubeWasher && python3 /home/pi/Desktop/Rpi_TubeWasher/test_GUI.py
+
+方法二 (试了，有效)
+在/home/pi/.config下创建一个文件夹autostart，并在该文件夹下创建一个x.desktop文件（文件名以.desktop结尾，前面可以自定义）如下所示
+[Desktop Entry]
+Name=TubeWasher
+Comment=My Python Program
+Exec=python3 /home/pi/Desktop/Rpi_TubeWasher/test_GUI.py
+Icon=/home/pi/Desktop/Rpi_TubeWasher/img/Tube_wahser_icon.png
+Terminal=false
+MultipleArgs=false
+Type=Application
+Categories=Application;Development;
+StartupNotify=true
+以上 Name、Comment、Icon 可以自定，分别表示这个启动项目的名称、备注以及显示的图标。Exec 表示调用的指令，和在终端输入运行脚本的指令格式一致。
+
+可以拷贝到桌面作为快捷方式。
+
+3. 安装pyqt
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo apt-get install python3-pyqt5
+
+ sudo apt-get install qtcreator
+
+sudo apt-get install qt5-default pyqt5-dev pyqt5-dev-tools
+
